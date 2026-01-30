@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MerahHitam Studio | Web & Branding</title>
+
+<style>
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    color:#eaeaea;
+    background:linear-gradient(120deg,#000,#0e0e0e,#150000);
+    background-size:300% 300%;
+    animation:bgMove 30s ease infinite;
+    overflow-x:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ================= PARTICLES ================= */
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+}
+
+.particles span{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#ff1a1a;
+    border-radius:50%;
+    opacity:.9;
+    box-shadow:
+        0 0 10px rgba(255,0,0,.9),
+        0 0 20px rgba(255,0,0,.6),
+        0 0 35px rgba(255,0,0,.4);
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(110vh)}
+    to{transform:translateY(-20vh)}
+}
+
+/* ================= LOADER ================= */
+#loader{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+
+.loader-content{text-align:center}
+
+.loader-content h1{
+    color:red;
+    font-size:42px;
+    letter-spacing:3px;
+    animation:glow 2s infinite alternate;
+}
+
+.loader-content p{
+    color:#aaa;
+    margin:15px 0;
+    animation:blink 2s infinite;
+}
+
+.loading-bar{
+    width:300px;
+    height:8px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.loading-bar span{
+    display:block;
+    height:100%;
+    width:40%;
+    background:linear-gradient(90deg,#ff0000,#ff6666,#ff0000);
+    animation:loading 2s linear infinite;
+}
+
+/* ================= NAV ================= */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,.8);
+    backdrop-filter:blur(10px);
+    padding:16px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+nav h1{color:red;font-size:22px}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:red;
+    transition:.3s;
+}
+
+nav a:hover::after{width:100%}
+
+/* ================= HERO ================= */
+.hero{
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(60px);
+    transition:1.2s ease;
+    z-index:1;
+}
+
+.hero.show{
+    opacity:1;
+    transform:none;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+.slide.active{opacity:1}
+
+.slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at top left,rgba(255,0,0,.35),rgba(0,0,0,.75));
+}
+
+.hero-content{
+    position:absolute;
+    left:8%;
+    top:50%;
+    transform:translateY(-50%);
+    max-width:600px;
+}
+
+.hero-content h2{font-size:54px;color:red}
+.hero-content p{margin:20px 0 30px;color:#ddd}
+
+.hero-content a{
+    padding:14px 32px;
+    background:red;
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.hero-content a:hover{
+    background:#ff6666;
+    box-shadow:0 0 25px red;
+    transform:scale(1.05);
+}
+
+/* ================= SECTION ================= */
+section{
+    padding:110px 8%;
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s;
+    position:relative;
+    z-index:1;
+}
+
+section.show{
+    opacity:1;
+    transform:none;
+}
+
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{color:red;font-size:40px}
+.section-title p{color:#aaa}
+
+/* ================= SERVICES ================= */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.service{
+    background:#111;
+    padding:35px;
+    border-left:5px solid red;
+    transition:.35s;
+}
+
+.service:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px red;
+}
+
+.service h3{color:red}
+
+/* ================= WHY ================= */
+.why{
+    background:#111;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+    text-align:center;
+    border-left:5px solid red;
+    border-right:5px solid red;
+    border-radius:20px;
+    padding:50px 20px;
+}
+
+.why h3{color:red;font-size:32px}
+
+/* ================= PORTFOLIO ================= */
+.portfolio{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.portfolio img{
+    width:100%;
+    border-radius:12px;
+    transition:.35s;
+}
+
+.portfolio img:hover{
+    transform:scale(1.07) rotate(2deg);
+    box-shadow:0 0 25px red;
+}
+
+/* ================= TEAM ================= */
+.team{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+    text-align:center;
+}
+
+.team-member{
+    background:#111;
+    padding:30px;
+    border-radius:12px;
+    transition:.35s;
+}
+
+.team-member:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px red;
+}
+
+.team-member img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+/* ================= FAQ ================= */
+.faq{max-width:800px;margin:auto}
+
+.faq-item{
+    background:#111;
+    margin-bottom:15px;
+    padding:20px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.faq-item p{display:none;margin-top:10px;color:#ccc}
+.faq-item.active p{display:block}
+
+/* ================= CONTACT ================= */
+.contact{
+    background:linear-gradient(135deg,#ff0000,#000);
+}
+
+.contact-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+}
+
+.contact-info,.contact-form{
+    background:#000;
+    padding:35px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    background:#111;
+    border:none;
+    color:white;
+}
+
+.contact-form button{
+    width:100%;
+    padding:14px;
+    background:red;
+    border:none;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.contact-form button:hover{
+    background:#ff6666;
+    transform:scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#000;
+    text-align:center;
+    padding:25px;
+    color:#aaa;
+}
+
+/* ================= ANIM ================= */
+@keyframes loading{
+    0%{transform:translateX(-100%)}
+    100%{transform:translateX(260%)}
+}
+@keyframes blink{
+    0%,100%{opacity:.4}
+    50%{opacity:1}
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px red}
+    to{text-shadow:0 0 25px red}
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div id="loader">
+<div class="loader-content">
+<h1>MERAHHITAM STUDIO</h1>
+<p>Loading Website...</p>
+<div class="loading-bar"><span></span></div>
+</div>
+</div>
+
+<nav>
+<h1>MERAHHITAM STUDIO</h1>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#why">Why Us</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#team">Team</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<div class="slide active" style="background-image:url('https://png.pngtree.com/background/20230611/original/pngtree-an-elegant-black-sports-car-is-shown-in-a-dark-room-picture-image_3125457.jpg')">
+<div class="hero-content">
+<h2>Website & Branding Profesional</h2>
+<p>Kami membantu bisnis tampil profesional.</p>
+<a href="#contact">Contact Us</a>
+</div>
+</div>
+
+<div class="slide" style="background-image:url('https://www.cybher.org/wp-content/uploads/2023/08/web-dev.jpg')">
+<div class="hero-content">
+<h2>Desain Modern & Berisi</h2>
+<p>Fokus pengalaman pengguna.</p>
+<a href="#services">Our Services</a>
+</div>
+</div>
+
+<div class="slide" style="background-image:url('https://1.bp.blogspot.com/-GpI2pdWOgwE/WWkQuyGg14I/AAAAAAAAFaY/OTZHL2D4VuwMAb64_LeUTb0PFejjUMWvgCLcBGAs/s1600/ferrari%2Bmobil.jpg')">
+<div class="hero-content">
+<h2>Siap Digunakan</h2>
+<p>Mudah dikelola & scalable.</p>
+<a href="#portfolio">View Portfolio</a>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="section-title"><h2>Our Services</h2><p>Layanan lengkap untuk semua kebutuhan digital Anda.</p></div>
+<div class="services">
+<div class="service"><h3>Website Bisnis</h3><p>Company profile profesional.</p></div>
+<div class="service"><h3>Landing Page</h3><p>Fokus konversi.</p></div>
+<div class="service"><h3>UI/UX Design</h3><p>Nyaman & modern.</p></div>
+<div class="service"><h3>Redesign Website</h3><p>Upgrade tampilan.</p></div>
+<div class="service"><h3>Responsive</h3><p>Semua device.</p></div>
+<div class="service"><h3>Branding</h3><p>Identitas digital.</p></div>
+<div class="service"><h3>Optimasi</h3><p>Ringan & cepat.</p></div>
+<div class="service"><h3>SEO Dasar</h3><p>Ramah Google.</p></div>
+<div class="service"><h3>Maintenance</h3><p>Perawatan website.</p></div>
+</div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+<div><h3>50+</h3><p>Project Selesai</p></div>
+<div><h3>20+</h3><p>Klien Puas</p></div>
+<div><h3>5 Tahun</h3><p>Pengalaman</p></div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<div class="section-title"><h2>Portfolio</h2><p>Beberapa project terbaik kami.</p></div>
+<div class="portfolio">
+<img src="https://source.unsplash.com/800x600/?website">
+<img src="https://source.unsplash.com/800x600/?branding">
+<img src="https://source.unsplash.com/800x600/?design">
+<img src="https://source.unsplash.com/800x600/?app">
+<img src="https://source.unsplash.com/800x600/?digital">
+</div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+<div class="section-title"><h2>Our Team</h2><p>Tim profesional di balik proyek kami.</p></div>
+<div class="team">
+<div class="team-member"><img src="https://source.unsplash.com/120x120/?man"><h3>John Doe</h3><p>Designer</p></div>
+<div class="team-member"><img src="https://source.unsplash.com/120x120/?woman"><h3>Jane Smith</h3><p>Developer</p></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="section-title"><h2>FAQ</h2><p>Pertanyaan yang sering ditanyakan.</p></div>
+<div class="faq">
+<div class="faq-item"><h3>Apa jenis website yang kalian buat?</h3><p>Kami membuat website bisnis, landing page, e-commerce, dan branding digital lengkap.</p></div>
+<div class="faq-item"><h3>Apakah website responsif?</h3><p>Ya, semua website yang kami buat responsif.</p></div>
+<div class="faq-item"><h3>Berapa lama proses pembuatan?</h3><p>Biasanya 2–6 minggu tergantung kompleksitas.</p></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="section-title"><h2>Contact Us</h2><p>Hubungi kami untuk project impianmu.</p></div>
+<div class="contact-box">
+<div class="contact-info">
+<p>Email: MerahHitamStudio@gmail.com</p>
+<p>Telp: +62 812 3456 7890</p>
+</div>
+<div class="contact-form">
+<form>
+<input type="text" placeholder="Nama">
+<input type="email" placeholder="Email">
+<textarea placeholder="Pesan"></textarea>
+<button>Kirim</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>© 2026 MERAHHITAM STUDIO</footer>
+
+<script>
+// PARTICLES
+const box=document.getElementById("particles");
+for(let i=0;i<80;i++){
+    const p=document.createElement("span");
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=15+Math.random()*10+"s";
+    box.appendChild(p);
+}
+
+// LOADER
+window.addEventListener("load",()=>{
+    setTimeout(()=>{
+        loader.style.display="none";
+        document.body.style.overflowY="auto";
+        document.querySelector(".hero").classList.add("show");
+    },1800);
+});
+
+// HERO SLIDER
+let slides=document.querySelectorAll(".slide");
+let current=0;
+setInterval(()=>{
+    slides[current].classList.remove("active");
+    current=(current+1)%slides.length;
+    slides[current].classList.add("active");
+},4000);
+
+// FAQ
+document.querySelectorAll(".faq-item").forEach(item=>{
+    item.addEventListener("click",()=>item.classList.toggle("active"));
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add("show")}
+});
+},{threshold:.15});
+
+document.querySelectorAll("section").forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
